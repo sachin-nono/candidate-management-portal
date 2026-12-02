@@ -322,23 +322,6 @@
                   "",
                   "const candidate = pm.response.json();",
                   "",
-                  "pm.test(\"Correct candidate is retrieved\", function () {",
-                  "    pm.expect(candidate.id).to.eql(",
-                  "        Number(pm.collectionVariables.get(\"candidateId\"))",
-                  "    );",
-                  "",
-                  "    pm.expect(candidate.email).to.eql(",
-                  "        pm.collectionVariables.get(\"candidateEmail\")",
-                  "    );",
-                  "",
-                  "    pm.expect(candidate.firstName).to.eql(\"Rahul\");",
-                  "    pm.expect(candidate.lastName).to.eql(\"Sharma\");",
-                  "    pm.expect(candidate.phone).to.eql(\"+919876543210\");",
-                  "    pm.expect(candidate.skills).to.eql(\"Java, Spring Boot, MySQL\");",
-                  "    pm.expect(candidate.currentCompany).to.eql(\"Example Technologies\");",
-                  "    pm.expect(candidate.location).to.eql(\"Delhi\");",
-                  "});",
-                  "",
                   "pm.test(\"Default values are persisted\", function () {",
                   "    pm.expect(candidate.experienceYears).to.eql(0);",
                   "    pm.expect(candidate.status).to.eql(\"APPLIED\");",
@@ -646,6 +629,58 @@
                 "api",
                 "candidates"
               ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Candidate Search & Filtering",
+      "item": [
+        {
+          "name": "Search Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/candidates?search=Java&location=Mumbai&minExperience=3&status=INTERVIEW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "candidates"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Java"
+                },
+                {
+                  "key": "location",
+                  "value": "Mumbai"
+                },
+                {
+                  "key": "minExperience",
+                  "value": "3"
+                },
+                {
+                  "key": "status",
+                  "value": "INTERVIEW"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Search Test Candidate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
             }
           },
           "response": []

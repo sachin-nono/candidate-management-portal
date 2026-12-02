@@ -12,6 +12,7 @@ import org.sachin.cmp.exception.CandidateNotFoundException;
 import org.sachin.cmp.exception.DuplicateEmailException;
 import org.sachin.cmp.repository.CandidateRepository;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -362,5 +363,54 @@ class CandidateServiceTest {
 
         verify(candidateRepository, never())
                 .delete(any(Candidate.class));
+    }
+    @Test
+    void shouldSearchCandidatesSuccessfully() {
+
+        when(candidateRepository.findAll(
+                org.mockito.ArgumentMatchers
+                        .<Specification<Candidate>>any()
+        )).thenReturn(List.of(candidate));
+
+        List<Candidate> result =
+                candidateService.searchCandidates(
+                        "Java",
+                        "Mumbai",
+                        3,
+                        CandidateStatus.INTERVIEW
+                );
+
+        assertEquals(1, result.size());
+        assertSame(candidate, result.getFirst());
+
+        verify(candidateRepository).findAll(
+                org.mockito.ArgumentMatchers
+                        .<Specification<Candidate>>any()
+        );
+    }
+
+    @Test
+    void shouldReturnEmptyListWhenNoCandidatesMatch() {
+
+        when(candidateRepository.findAll(
+                org.mockito.ArgumentMatchers
+                        .<Specification<Candidate>>any()
+        )).thenReturn(List.of());
+
+        List<Candidate> result =
+                candidateService.searchCandidates(
+                        "UnknownSkill",
+                        null,
+                        null,
+                        null
+                );
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+
+        verify(candidateRepository).findAll(
+                org.mockito.ArgumentMatchers
+                        .<Specification<Candidate>>any()
+        );
     }
 }

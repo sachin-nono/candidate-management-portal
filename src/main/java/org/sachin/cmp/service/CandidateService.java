@@ -7,6 +7,9 @@ import org.sachin.cmp.repository.CandidateRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.sachin.cmp.enums.CandidateStatus;
+import org.sachin.cmp.specification.CandidateSpecification;
+import org.springframework.data.jpa.domain.Specification;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -115,4 +118,23 @@ public class CandidateService {
 
         return false;
     }
+
+    @Transactional(readOnly = true)
+    public List<Candidate> searchCandidates(
+            String search,
+            String location,
+            Integer minExperience,
+            CandidateStatus status) {
+
+        Specification<Candidate> specification =
+                CandidateSpecification.withFilters(
+                        search,
+                        location,
+                        minExperience,
+                        status
+                );
+
+        return candidateRepository.findAll(specification);
+    }
+
 }

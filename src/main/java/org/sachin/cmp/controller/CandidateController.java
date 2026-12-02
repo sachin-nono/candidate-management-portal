@@ -5,10 +5,14 @@ import org.sachin.cmp.dto.CandidateResponse;
 import org.sachin.cmp.entity.Candidate;
 import org.sachin.cmp.mapper.CandidateMapper;
 import org.sachin.cmp.service.CandidateService;
+import org.sachin.cmp.enums.CandidateStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.net.URI;
 import java.util.List;
@@ -65,16 +69,41 @@ public class CandidateController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CandidateResponse>> getAllCandidates() {
+    public ResponseEntity<List<CandidateResponse>> getAllCandidates(
 
-        List<CandidateResponse> response =
-                candidateService.getAllCandidates()
-                        .stream()
-                        .map(candidateMapper::toResponse)
-                        .toList();
+            @RequestParam(name = "search", required = false)
+            String search,
 
-        return ResponseEntity.ok(response);
+            @RequestParam(name = "location", required = false)
+            String location,
+
+            @RequestParam(name = "minExperience", required = false)
+            Integer minExperience,
+
+            @RequestParam(name = "status", required = false)
+            CandidateStatus status) {
+
+        if (minExperience != null && minExperience < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Minimum experience cannot be negative."
+            );
+        }
+
+        List<CandidateResponse> candidates = candidateService
+                .searchCandidates(
+                        search,
+                        location,
+                        minExperience,
+                        status
+                )
+                .stream()
+                .map(candidateMapper::toResponse)
+                .toList();
+
+        return ResponseEntity.ok(candidates);
     }
+
 
     @PutMapping("/{id}")
     public ResponseEntity<CandidateResponse> updateCandidate(
