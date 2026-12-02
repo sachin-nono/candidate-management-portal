@@ -1,0 +1,207 @@
+{
+  "info": {
+    "_postman_id": "bb480dbb-2349-4200-9b80-7ac7d00cba15",
+    "name": "Candidate Management Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "15361049",
+    "_collection_link": "https://go.postman.co/collection/15361049-bb480dbb-2349-4200-9b80-7ac7d00cba15?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health and Monitoring",
+      "item": [
+        {
+          "name": "Application Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"HTTP status is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Overall application health is UP\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.status).to.eql(\"UP\");",
+                  "});",
+                  "",
+                  "pm.test(\"Database health is UP\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.components.db.status).to.eql(\"UP\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Database Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"HTTP status is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Database health is UP\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.status).to.eql(\"UP\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health/db",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health",
+                "db"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Failure & Recovery Testing",
+      "item": [
+        {
+          "name": "Application Health – DB Down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"HTTP status is 503 Service Unavailable\", function () {",
+                  "    pm.response.to.have.status(503);",
+                  "});",
+                  "",
+                  "pm.test(\"Overall application health is DOWN\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.status).to.eql(\"DOWN\");",
+                  "});",
+                  "",
+                  "pm.test(\"Database health is DOWN\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.components.db.status).to.eql(\"DOWN\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Database Health – DB Down",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"HTTP status is 503 Service Unavailable\", function () {",
+                  "    pm.response.to.have.status(503);",
+                  "});",
+                  "",
+                  "pm.test(\"Database health is DOWN\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.status).to.eql(\"DOWN\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health/db",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health",
+                "db"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
