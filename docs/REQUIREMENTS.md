@@ -88,7 +88,7 @@ for persistent storage.
 - Postman
 - Git
 - Spring Boot Actuator
-- Flyway
+- Version-controlled SQL scripts
 - Testcontainers
 
 ## 6. Application Architecture
